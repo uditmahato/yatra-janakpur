@@ -26,4 +26,4 @@ None yet. Step 3 adds data from OpenStreetMap, which must be credited in the gam
 
 ## Models, textures, fonts and sounds
 
-None yet. The ground, sky and box are made in code.
+No outside files yet. The motorbike, rider, cones, walls, road surface and horn sound are all made in this project's own code.

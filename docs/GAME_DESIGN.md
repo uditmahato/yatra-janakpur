@@ -25,6 +25,23 @@ Ride a motorbike around the real streets of Janakpurdham. Later, drive an e-rick
 |---|---|---|
 | 1 | Pale haze at the horizon | It hides the far edge of the flat ground, and far objects can fade out instead of popping |
 | 1 | One frame never counts as more than 0.1 seconds of movement | Coming back to a paused tab will not make vehicles jump |
+| 2 | Movement runs in fixed steps, 120 each second, and the picture is blended between them | The ride is the same on a slow phone and a fast laptop |
+| 2 | Strong pull up to about 30 km/h, then slower up to 70 | City speed is easy to reach, and top speed needs a long road |
+| 2 | S and the phone's Brake button brake first, then reverse after a short pause. Space only brakes | A hard brake should not roll the bike backwards by surprise |
+| 2 | Hits steeper than 40 degrees stop the bike. Shallower hits slide along | Narrow lanes should be forgiving |
+| 2 | After a hit, holding Go and steering swings the back of the bike round | The player should never feel stuck |
+
+## Tuning the bike
+
+All the numbers are in `src/player/settings.ts`. The most useful ones:
+
+| If the owner says | Change |
+|---|---|
+| It starts too slowly or too fast | `acceleration` |
+| It turns too little or too much at speed | `grip` |
+| It turns too little or too much when slow | `minTurnRadius` (smaller is tighter) |
+| Steering feels twitchy or lazy | `steerRateSlow` and `steerRateFast` |
+| The camera swings too much or feels stiff | `turnRate` under `chase` |
 
 ## Facts on name cards
 

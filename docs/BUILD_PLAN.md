@@ -5,7 +5,7 @@
 | Step | Status |
 |---|---|
 | 1. Repo setup | built and pushed, waiting for the owner to open it |
-| 2. Bike that feels good | not started |
+| 2. Bike that feels good | built and pushed, waiting for the owner's phone test and five-minute ride |
 | 3. Real Janakpur map | not started |
 | 4. Streets and houses | not started |
 | 5. Landmarks | not started |
@@ -49,8 +49,8 @@ Build:
 - Speed display in km/h. Top speed about 70, normal city riding about 30
 
 Done when:
-- [ ] Movement gives the same result at 30 and 120 fps (unit test)
-- [ ] The bike cannot pass through a wall at top speed (unit test)
+- [x] Movement gives the same result at 30 and 120 fps (unit test)
+- [x] The bike cannot pass through a wall at top speed (unit test)
 - [ ] It works on a real phone over local Wi-Fi
 - [ ] The owner has ridden for five minutes and says it feels good. Keep tuning until then
 
