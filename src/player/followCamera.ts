@@ -1,8 +1,9 @@
 import type { PerspectiveCamera } from 'three';
 import { angleBetween, clamp, damp } from '../core/math';
 import type { BikeState } from './bike';
-import { clearDistance, forwardOf, type Wall } from './collision';
+import { clearDistance, forwardOf } from './collision';
 import { BIKE, CAMERA } from './settings';
+import type { SolidMap } from './solids';
 
 export type CameraView = 'chase' | 'rider';
 
@@ -16,7 +17,7 @@ export class FollowCamera {
 
   constructor(
     private readonly camera: PerspectiveCamera,
-    private readonly walls: readonly Wall[],
+    private readonly solids: SolidMap,
   ) {
     camera.far = CAMERA.far;
     camera.rotation.order = 'YXZ';
@@ -64,7 +65,7 @@ export class FollowCamera {
     const { distance, speedDistance, height, wallGap, minDistance } = CAMERA.chase;
     const back = forwardOf(this.heading);
     const limit = distance + speedDistance + wallGap;
-    const room = clearDistance(bike.x, bike.z, -back.x, -back.z, limit, this.walls, height - 0.2);
+    const room = clearDistance(bike.x, bike.z, -back.x, -back.z, limit, this.solids, height - 0.2);
     return Math.max(room - wallGap, minDistance);
   }
 

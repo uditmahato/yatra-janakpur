@@ -4,14 +4,18 @@ import { createBike, stepBike, turnCurve, type BikeState } from '../../src/playe
 import { NO_CONTROLS, type Controls } from '../../src/player/controls';
 import { BIKE } from '../../src/player/settings';
 import { Simulation } from '../../src/player/simulation';
+import { SolidMap } from '../../src/player/solids';
+import { loadTestCity } from './testCity';
 
 const KMH = 3.6;
+const OPEN_GROUND = new SolidMap([]);
+const { solids, start } = loadTestCity();
 const press = (keys: Partial<Controls>): Controls => ({ ...NO_CONTROLS, ...keys });
 
 function ride(bike: BikeState, controls: Controls, seconds: number): BikeState {
   let state = bike;
   for (let i = 0; i < Math.round(seconds / LOOP.stepSeconds); i++) {
-    state = stepBike(state, controls, [], LOOP.stepSeconds);
+    state = stepBike(state, controls, OPEN_GROUND, LOOP.stepSeconds);
   }
   return state;
 }
@@ -76,9 +80,9 @@ describe('steering', () => {
 });
 
 describe('frame rate', () => {
-  /** The same ten-second ride, past cones and into walls, drawn at a given rate. */
+  /** The same ten-second ride through real streets, bumping into houses, at a given rate. */
   function rideAt(framesPerSecond: number): Simulation {
-    const game = new Simulation();
+    const game = new Simulation(solids, start);
     for (let frame = 0; frame < framesPerSecond * 10; frame++) {
       const second = Math.floor(frame / framesPerSecond);
       const steer = [0, 0, 1, 0, 0, -1, 0, 1, 0, 0][second]!;
@@ -95,12 +99,11 @@ describe('frame rate', () => {
     for (const key of ['x', 'z', 'heading', 'speed', 'lean'] as const) {
       expect(a.bike[key]).toBeCloseTo(b.bike[key], 6);
     }
-    expect(a.cones).toEqual(b.cones);
   });
 
   it('also copes with uneven frames', () => {
-    const steady = new Simulation();
-    const uneven = new Simulation();
+    const steady = new Simulation(solids, start);
+    const uneven = new Simulation(solids, start);
     for (let i = 0; i < 600; i++) steady.update(1 / 120, press({ throttle: 1 }));
     for (let i = 0; i < 100; i++) {
       uneven.update(0.013, press({ throttle: 1 }));

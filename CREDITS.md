@@ -22,8 +22,12 @@ These are not part of the game that players download.
 
 ## Map data
 
-None yet. Step 3 adds data from OpenStreetMap, which must be credited in the game as "© OpenStreetMap contributors" with a link to https://www.openstreetmap.org/copyright.
+| File | What | Author | Licence | Source |
+|---|---|---|---|---|
+| `src/data/janakpur.json` | Roads, buildings, ponds, railway, green areas and place names | © OpenStreetMap contributors | [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | https://www.openstreetmap.org, downloaded through the Overpass API on 1 January 2027 |
+
+The file is a changed version of the OpenStreetMap data, and it stays under the ODbL: anyone may use and share it under the same licence. `scripts/` shows every change made. The game shows "© OpenStreetMap contributors" on screen with a link to https://www.openstreetmap.org/copyright.
 
 ## Models, textures, fonts and sounds
 
-No outside files yet. The motorbike, rider, cones, walls, road surface and horn sound are all made in this project's own code.
+No outside files yet. The motorbike, rider, plain buildings, window pattern, road surface, water and horn sound are all made in this project's own code.

@@ -6,7 +6,7 @@
 |---|---|
 | 1. Repo setup | built and pushed, waiting for the owner to open it |
 | 2. Bike that feels good | built and pushed, waiting for the owner's phone test and five-minute ride |
-| 3. Real Janakpur map | not started |
+| 3. Real Janakpur map | built and pushed, waiting for the owner to check the streets |
 | 4. Streets and houses | not started |
 | 5. Landmarks | not started |
 | 6. City life | not started |
@@ -72,11 +72,11 @@ Build `scripts/convert-map.mjs`:
 Draw roads, ponds and plain building blocks. Add a minimap and on-screen OpenStreetMap credit.
 
 Done when:
-- [ ] Unit tests cover the coordinate conversion, including that north is -Z and east is +X
-- [ ] A top-down screenshot has been compared with openstreetmap.org and matches
-- [ ] Ganga Sagar and Dhanush Sagar are present, or listed as missing in `LOCAL_CHECKS.md`
+- [x] Unit tests cover the coordinate conversion, including that north is -Z and east is +X
+- [x] A top-down screenshot has been compared with openstreetmap.org and matches
+- [x] Ganga Sagar and Dhanush Sagar are present, or listed as missing in `LOCAL_CHECKS.md`
 - [ ] The owner recognises the streets and can ride from Janaki Mandir to a place they know
-- [ ] The map report has been shown to the owner, with the gaps listed
+- [x] The map report has been shown to the owner, with the gaps listed
 
 If OpenStreetMap has too few buildings, check whether Google Open Buildings covers Janakpur and what its current licence requires. Report back before using it.
 

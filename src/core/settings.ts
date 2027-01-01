@@ -1,7 +1,7 @@
 /** Tuning numbers for drawing. Distances are in metres. */
 export const RENDER = {
   maxPixelRatio: 2,
-  shadowMapSize: 1024,
+  shadowMapSize: 2048,
 } as const;
 
 export const LOOP = {

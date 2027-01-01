@@ -2,7 +2,7 @@
 
 A free 3D browser game set in the real streets of Janakpurdham, Nepal. You will ride a motorbike around the city, then drive an e-rickshaw and take passengers to real places.
 
-**Right now (step 2):** you can ride a motorbike around a flat test area with cones and walls. The real streets of Janakpur come in step 3. The full plan is in [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md).
+**Right now (step 3):** you can ride a motorbike through the real streets of Janakpur, about 1 km in each direction from Janaki Mandir. Roads, ponds, buildings and place names come from OpenStreetMap. Buildings are still plain blocks with guessed heights and colours. Real-looking houses, shops, trees and wires come in step 4, and the detailed temples in step 5. The full plan is in [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md).
 
 ## Run it on your computer
 
@@ -84,12 +84,15 @@ While this runs, other devices on your Wi-Fi can open the game too. Use it at ho
 | Space | Brake |
 | H | Horn |
 | C | Change camera: behind the bike, or the rider's view |
-| R | Start again and stand the cones up |
+| M | Open or close the big map. The ride waits while it is open |
+| R | Put the bike back on the nearest road |
 | F3 | Show or hide the debug panel: frame rate, draw calls and triangles |
+
+You can also click the small map to open the big one.
 
 On some laptops you need to press **Fn + F3**.
 
-On a phone, slide your left thumb sideways to steer, and hold **Go** or **Brake** with your right thumb. Keep holding **Brake** after you stop to reverse.
+On a phone, slide your left thumb sideways to steer, and hold **Go** or **Brake** with your right thumb. Keep holding **Brake** after you stop to reverse. Tap the small map to open the big one.
 
 ## All commands
 
@@ -100,7 +103,8 @@ On a phone, slide your left thumb sideways to steer, and hold **Go** or **Brake*
 | `npm run build` | Check the code and make the finished version in `dist/` |
 | `npm test` | Run the unit tests |
 | `npm run test:e2e` | Ride the game in a hidden browser and check that it works |
-| `npm run map` | Download and convert the Janakpur map (coming in step 3) |
+| `npm run map` | Convert the Janakpur map again. It downloads the map only the first time. You do not need this to play |
+| `npm run map -- --fresh` | Download the newest map from OpenStreetMap, then convert it |
 
 Before the first `npm run test:e2e`, download the test browser once:
 
@@ -114,6 +118,7 @@ npx playwright install chromium
 - **"npm is not recognized":** close the terminal, open it again, and check that Node.js is installed.
 - **`npm run build` crashes and says a file "does not exist; this executable may be misplaced" (Windows):** the folder path is too long. Move the game to a short path such as `C:\Users\you\yatra-janakpur` and run `npm install` again.
 - **The phone cannot open the game:** check that both are on the same Wi-Fi, and that Node.js is allowed through the Windows firewall. Some guest and office Wi-Fi networks block devices from reaching each other.
+- **"The city could not be loaded":** check that the terminal is still running the game, then reload the page.
 - **The page is blank:** update your browser, and check that hardware acceleration is turned on in its settings.
 
 ## Credits

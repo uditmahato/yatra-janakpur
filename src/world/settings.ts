@@ -1,6 +1,6 @@
 /** Look of the land, sky and sun. Distances are in metres. */
 export const GROUND = {
-  size: 2000,
+  size: 4000,
   color: 0xa8916b,
 } as const;
 
@@ -9,8 +9,8 @@ export const SKY = {
   /** Pale, dusty haze where the sky meets the flat plain. */
   horizonColor: 0xd9d3c3,
   zenithColor: 0x6f9fc8,
-  hazeStart: 120,
-  hazeEnd: 850,
+  hazeStart: 90,
+  hazeEnd: 640,
 } as const;
 
 export const SUN = {
@@ -20,7 +20,7 @@ export const SUN = {
   direction: [0.8, 0.7, 0.2],
   distance: 60,
   /** Half the width of the area that receives shadows. */
-  shadowRange: 24,
+  shadowRange: 45,
   /** Soft light from the sky, paler than the sky itself so shadows are not blue. */
   skyLightColor: 0xdfe6ea,
   skyLightIntensity: 1.5,

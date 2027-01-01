@@ -1,17 +1,7 @@
 import { COLLISION } from './settings';
+import type { BoxedSolid, SolidMap } from './solids';
 
-/** A solid box seen from above. `angle` turns it the same way as a heading. */
-export interface Wall {
-  x: number;
-  z: number;
-  /** Full size along its own x and z sides. */
-  width: number;
-  depth: number;
-  angle: number;
-  height: number;
-}
-
-/** Points out of the wall, with how deep the circle is inside it. */
+/** Points out of a solid, with how deep the circle is inside it. */
 export interface Contact {
   nx: number;
   nz: number;
@@ -31,105 +21,124 @@ export function forwardOf(heading: number): { x: number; z: number } {
   return { x: -Math.sin(heading), z: -Math.cos(heading) };
 }
 
-export function circleContact(x: number, z: number, radius: number, wall: Wall): Contact | null {
-  const cos = Math.cos(wall.angle);
-  const sin = Math.sin(wall.angle);
-  const dx = x - wall.x;
-  const dz = z - wall.z;
-  // The circle's centre, measured along the wall's own sides.
-  const localX = dx * cos - dz * sin;
-  const localZ = dx * sin + dz * cos;
-  const halfX = wall.width / 2;
-  const halfZ = wall.depth / 2;
-  const gapX = localX - Math.min(Math.max(localX, -halfX), halfX);
-  const gapZ = localZ - Math.min(Math.max(localZ, -halfZ), halfZ);
+export function circleContact(
+  x: number,
+  z: number,
+  radius: number,
+  solid: BoxedSolid,
+): Contact | null {
+  if (x < solid.minX - radius || x > solid.maxX + radius) return null;
+  if (z < solid.minZ - radius || z > solid.maxZ + radius) return null;
 
-  let nx: number;
-  let nz: number;
-  let depth: number;
-  const gap = Math.hypot(gapX, gapZ);
-  if (gap > 0) {
-    if (gap >= radius) return null;
-    nx = gapX / gap;
-    nz = gapZ / gap;
-    depth = radius - gap;
-  } else {
-    // The centre is inside the box: leave by the nearest side.
-    const outX = halfX - Math.abs(localX);
-    const outZ = halfZ - Math.abs(localZ);
-    nx = outX < outZ ? Math.sign(localX) || 1 : 0;
-    nz = outX < outZ ? 0 : Math.sign(localZ) || 1;
-    depth = Math.min(outX, outZ) + radius;
+  const { points } = solid;
+  let inside = false;
+  let nearest = Infinity;
+  let gapX = 0;
+  let gapZ = 0;
+  let edgeX = 0;
+  let edgeZ = 0;
+  for (let i = 0, j = points.length - 2; i < points.length; j = i, i += 2) {
+    const ax = points[j]!;
+    const az = points[j + 1]!;
+    const bx = points[i]!;
+    const bz = points[i + 1]!;
+    if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) inside = !inside;
+
+    const dx = bx - ax;
+    const dz = bz - az;
+    const length = dx * dx + dz * dz;
+    if (length === 0) continue;
+    const t = Math.min(Math.max(((x - ax) * dx + (z - az) * dz) / length, 0), 1);
+    const toX = x - ax - dx * t;
+    const toZ = z - az - dz * t;
+    const gap = toX * toX + toZ * toZ;
+    if (gap < nearest) {
+      nearest = gap;
+      gapX = toX;
+      gapZ = toZ;
+      edgeX = dx;
+      edgeZ = dz;
+    }
   }
-  return { nx: nx * cos + nz * sin, nz: -nx * sin + nz * cos, depth };
+
+  const gap = Math.sqrt(nearest);
+  if (!inside && gap >= radius) return null;
+  const depth = inside ? radius + gap : radius - gap;
+  if (gap < 1e-6) {
+    // Exactly on an edge: go straight out from it.
+    const length = Math.hypot(edgeX, edgeZ);
+    const way = windsClockwise(points) ? 1 : -1;
+    return { nx: (edgeZ / length) * way, nz: (-edgeX / length) * way, depth };
+  }
+  const way = inside ? -1 : 1;
+  return { nx: (gapX / gap) * way, nz: (gapZ / gap) * way, depth };
 }
 
-/** Every place where the bike is touching a wall, or is within `skin` of it. */
-export function bikeContacts(bike: Placement, walls: readonly Wall[], skin = 0): Contact[] {
+function windsClockwise(points: readonly number[]): boolean {
+  let sum = 0;
+  for (let i = 0, j = points.length - 2; i < points.length; j = i, i += 2) {
+    sum += points[j]! * points[i + 1]! - points[i]! * points[j + 1]!;
+  }
+  return sum > 0;
+}
+
+/** Every place where the bike is touching a solid, or is within `skin` of it. */
+export function bikeContacts(bike: Placement, solids: SolidMap, skin = 0): Contact[] {
   const forward = forwardOf(bike.heading);
+  const nearby = solids.near(bike.x, bike.z);
   const contacts: Contact[] = [];
   for (const offset of [COLLISION.probeOffset, -COLLISION.probeOffset]) {
     const x = bike.x + forward.x * offset;
     const z = bike.z + forward.z * offset;
-    for (const wall of walls) {
-      const contact = circleContact(x, z, COLLISION.probeRadius + skin, wall);
+    for (const solid of nearby) {
+      const contact = circleContact(x, z, COLLISION.probeRadius + skin, solid);
       if (contact && contact.depth > TOUCHING) contacts.push(contact);
     }
   }
   return contacts;
 }
 
-/** Moves the bike out of walls. Returns null if there is no room for it. */
-export function pushOut(bike: Placement, walls: readonly Wall[]): Placement | null {
+/** Moves the bike out of solids. Returns null if there is no room for it. */
+export function pushOut(bike: Placement, solids: SolidMap): Placement | null {
   let { x, z } = bike;
   const { heading } = bike;
   for (let attempt = 0; attempt < 8; attempt++) {
-    const contacts = bikeContacts({ x, z, heading }, walls);
+    const contacts = bikeContacts({ x, z, heading }, solids);
     if (contacts.length === 0) return { x, z, heading };
     const deepest = contacts.reduce((a, b) => (b.depth > a.depth ? b : a));
     x += deepest.nx * deepest.depth;
     z += deepest.nz * deepest.depth;
   }
-  return bikeContacts({ x, z, heading }, walls).length === 0 ? { x, z, heading } : null;
+  return bikeContacts({ x, z, heading }, solids).length === 0 ? { x, z, heading } : null;
 }
 
-/** How far a straight line can go before a wall at least `minHeight` tall blocks it. */
+/** How far a straight line can go before a solid at least `minHeight` tall blocks it. */
 export function clearDistance(
   x: number,
   z: number,
   dirX: number,
   dirZ: number,
   maxDistance: number,
-  walls: readonly Wall[],
+  solids: SolidMap,
   minHeight: number,
 ): number {
   let nearest = maxDistance;
-  for (const wall of walls) {
-    if (wall.height < minHeight) continue;
-    const cos = Math.cos(wall.angle);
-    const sin = Math.sin(wall.angle);
-    const dx = x - wall.x;
-    const dz = z - wall.z;
-    const start = [dx * cos - dz * sin, dx * sin + dz * cos];
-    const dir = [dirX * cos - dirZ * sin, dirX * sin + dirZ * cos];
-    const half = [wall.width / 2, wall.depth / 2];
-
-    let enter = 0;
-    let leave = nearest;
-    for (let axis = 0; axis < 2; axis++) {
-      const s = start[axis]!;
-      const d = dir[axis]!;
-      const h = half[axis]!;
-      if (Math.abs(d) < 1e-9) {
-        if (Math.abs(s) > h) leave = -1;
-        continue;
+  // Solids are listed 2 m around themselves, so looking every 3 m finds them all.
+  for (let along = 0; along < maxDistance + 3; along += 3) {
+    for (const { points, height } of solids.near(x + dirX * along, z + dirZ * along)) {
+      if (height < minHeight) continue;
+      for (let i = 0, j = points.length - 2; i < points.length; j = i, i += 2) {
+        const ax = points[j]! - x;
+        const az = points[j + 1]! - z;
+        const ex = points[i]! - points[j]!;
+        const ez = points[i + 1]! - points[j + 1]!;
+        const cross = dirX * ez - dirZ * ex;
+        if (Math.abs(cross) < 1e-9) continue;
+        const distance = (ax * ez - az * ex) / cross;
+        const onEdge = (ax * dirZ - az * dirX) / cross;
+        if (distance >= 0 && distance < nearest && onEdge >= 0 && onEdge <= 1) nearest = distance;
       }
-      const a = (-h - s) / d;
-      const b = (h - s) / d;
-      enter = Math.max(enter, Math.min(a, b));
-      leave = Math.min(leave, Math.max(a, b));
     }
-    if (enter <= leave) nearest = enter;
   }
   return nearest;
 }

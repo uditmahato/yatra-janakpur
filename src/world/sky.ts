@@ -27,9 +27,10 @@ export function createSky(): Mesh {
 
   const sky = new Mesh(
     geometry,
-    new MeshBasicMaterial({ vertexColors: true, side: BackSide, fog: false, depthWrite: false }),
+    new MeshBasicMaterial({ vertexColors: true, side: BackSide, fog: false, depthTest: false, depthWrite: false }),
   );
   sky.name = 'sky';
+  sky.renderOrder = -100;
   return sky;
 }
 

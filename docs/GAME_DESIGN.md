@@ -30,6 +30,13 @@ Ride a motorbike around the real streets of Janakpurdham. Later, drive an e-rick
 | 2 | S and the phone's Brake button brake first, then reverse after a short pause. Space only brakes | A hard brake should not roll the bike backwards by surprise |
 | 2 | Hits steeper than 40 degrees stop the bike. Shallower hits slide along | Narrow lanes should be forgiving |
 | 2 | After a hit, holding Go and steering swings the back of the bike round | The player should never feel stuck |
+| 3 | The map is a square reaching 1 km from Janaki Mandir, with striped barriers where roads leave it | The player always knows where the edge is |
+| 3 | A road with no width in the map gets one from its type, and narrows where houses stand close | Lanes stay rideable without moving any house |
+| 3 | Buildings drawn on top of a road or in a pond are left out | Every rideable road is open. `npm run map` prints how many |
+| 3 | Heights with no number in the map are guessed and marked `floorsGuessed` in the data | Guesses are never mistaken for facts |
+| 3 | Names of private homes, shops, banks and hotels are not used | Privacy, and the rule about invented shop names |
+| 3 | Ponds and buildings are solid, including temples | Nobody rides into a temple or a holy pond |
+| 3 | R puts the bike back on the nearest road, not at the start | The city is large, and losing your place is annoying |
 
 ## Tuning the bike
 

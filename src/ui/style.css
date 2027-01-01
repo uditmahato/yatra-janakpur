@@ -45,7 +45,7 @@ body {
 .speed {
   position: fixed;
   right: calc(24px + env(safe-area-inset-right));
-  bottom: calc(20px + env(safe-area-inset-bottom));
+  bottom: calc(34px + env(safe-area-inset-bottom));
   display: flex;
   align-items: baseline;
   gap: 8px;
@@ -124,7 +124,7 @@ body {
 }
 
 .is-touch .debug-panel {
-  top: calc(76px + env(safe-area-inset-top));
+  top: calc(150px + env(safe-area-inset-top));
 }
 
 .touch,
@@ -230,4 +230,155 @@ body {
   .touch-pedals .touch-go {
     width: 76px;
   }
+}
+
+/* Place and street names */
+
+.where {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top));
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 50vw;
+  transform: translateX(-50%);
+  color: #fffdf6;
+  font-size: 16px;
+  text-align: center;
+  text-shadow: 0 1px 6px rgb(24 22 18 / 85%);
+  pointer-events: none;
+}
+
+.where strong {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.is-touch .where {
+  top: calc(66px + env(safe-area-inset-top));
+  left: calc(16px + env(safe-area-inset-left));
+  align-items: flex-start;
+  transform: none;
+  font-size: 14px;
+  text-align: left;
+}
+
+.is-touch .where strong {
+  font-size: 18px;
+}
+
+.edge-notice {
+  position: fixed;
+  top: 38%;
+  left: 50%;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 86vw;
+  margin: 0;
+  padding: 12px 18px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: rgb(24 22 18 / 82%);
+  color: #f6f1e4;
+  font-size: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.edge-notice[hidden] {
+  display: none;
+}
+
+.map-credit {
+  position: fixed;
+  right: calc(12px + env(safe-area-inset-right));
+  bottom: calc(6px + env(safe-area-inset-bottom));
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgb(255 253 246 / 72%);
+  color: #2a241a;
+  font-size: 12px;
+}
+
+/* Maps */
+
+.minimap {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top));
+  right: calc(16px + env(safe-area-inset-right));
+  width: 200px;
+  height: 200px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid rgb(255 253 246 / 85%);
+  border-radius: 10px;
+  background: #b9ab8e;
+  cursor: pointer;
+}
+
+.minimap canvas {
+  display: block;
+}
+
+.is-touch .minimap {
+  top: calc(72px + env(safe-area-inset-top));
+  width: 116px;
+  height: 116px;
+}
+
+.big-map {
+  max-width: none;
+  max-height: none;
+  padding: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: #f6f1e4;
+}
+
+.big-map::backdrop {
+  background: rgb(24 22 18 / 65%);
+}
+
+.big-map canvas {
+  display: block;
+  border-radius: 6px;
+}
+
+.big-map button {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #2a241a;
+  color: #fffdf6;
+  font: 600 16px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+/* Loading */
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: #d9d3c3;
+  color: #2a241a;
+  font-size: 20px;
+  text-align: center;
+}
+
+#loading p {
+  margin: 0;
+}
+
+#loading progress {
+  width: min(280px, 70vw);
+  accent-color: #8a3312;
 }

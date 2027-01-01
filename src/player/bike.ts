@@ -1,7 +1,8 @@
 import { clamp, damp, lerp, moveTowards } from '../core/math';
-import { bikeContacts, forwardOf, pushOut, type Contact, type Wall } from './collision';
+import { bikeContacts, forwardOf, pushOut, type Contact } from './collision';
 import type { Controls } from './controls';
 import { BIKE, COLLISION } from './settings';
+import type { SolidMap } from './solids';
 
 export interface BikeState {
   x: number;
@@ -29,7 +30,7 @@ export function createBike(x: number, z: number, heading: number): BikeState {
 export function stepBike(
   bike: BikeState,
   controls: Controls,
-  walls: readonly Wall[],
+  solids: SolidMap,
   dt: number,
 ): BikeState {
   let speed = nextSpeed(bike, controls, dt);
@@ -47,7 +48,7 @@ export function stepBike(
   let heading = bike.heading + turn;
   let moved = { x: bike.x + middle.x * speed * dt, z: bike.z + middle.z * speed * dt };
 
-  const contacts = bikeContacts({ ...moved, heading }, walls, COLLISION.skin);
+  const contacts = bikeContacts({ ...moved, heading }, solids, COLLISION.skin);
   if (contacts.length > 0) {
     const way = Math.sign(speed);
     const response = hitWalls(contacts, heading, speed, controls, steer, dt);
@@ -57,7 +58,7 @@ export function stepBike(
   }
 
   // If there is no room at all, stay at the last place that was clear.
-  let place = pushOut({ ...moved, heading }, walls);
+  let place = pushOut({ ...moved, heading }, solids);
   if (!place) {
     place = { x: bike.x, z: bike.z, heading: bike.heading };
     speed = 0;

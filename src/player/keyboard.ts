@@ -4,6 +4,7 @@ import type { Controls } from './controls';
 export interface Actions {
   camera(): void;
   reset(): void;
+  map(): void;
   horn(on: boolean): void;
 }
 
@@ -16,6 +17,7 @@ const KEYS = {
   horn: ['KeyH'],
   camera: ['KeyC'],
   reset: ['KeyR'],
+  map: ['KeyM'],
 } as const;
 
 const ALL_KEYS: ReadonlySet<string> = new Set(Object.values(KEYS).flat());
@@ -49,6 +51,7 @@ export class Keyboard {
     if (includes(KEYS.horn, event.code)) this.actions.horn(true);
     if (includes(KEYS.camera, event.code)) this.actions.camera();
     if (includes(KEYS.reset, event.code)) this.actions.reset();
+    if (includes(KEYS.map, event.code)) this.actions.map();
   }
 
   private release(code: string): void {
