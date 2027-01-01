@@ -1,0 +1,41 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #d9d3c3;
+  font-family: system-ui, sans-serif;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.debug-panel {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: rgb(24 22 18 / 80%);
+  color: #f6f1e4;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.debug-panel[hidden] {
+  display: none;
+}
+
+.debug-panel dd {
+  margin: 0;
+  text-align: right;
+}
