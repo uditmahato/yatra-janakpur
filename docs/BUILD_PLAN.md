@@ -4,7 +4,7 @@
 
 | Step | Status |
 |---|---|
-| 1. Repo setup | not started |
+| 1. Repo setup | built and pushed, waiting for the owner to open it |
 | 2. Bike that feels good | not started |
 | 3. Real Janakpur map | not started |
 | 4. Streets and houses | not started |
@@ -30,9 +30,9 @@ Build:
 - A debug panel (F3) showing frame rate, draw calls and triangles
 
 Done when:
-- [ ] `npm install` then `npm run dev` opens the scene with no console errors
-- [ ] Build, unit tests and the browser smoke test pass
-- [ ] The code is visible on GitHub, and a fresh clone installs and builds
+- [x] `npm install` then `npm run dev` opens the scene with no console errors
+- [x] Build, unit tests and the browser smoke test pass
+- [x] The code is visible on GitHub, and a fresh clone installs and builds
 - [ ] The owner has opened it on their own computer
 
 ## Step 2. Bike that feels good
