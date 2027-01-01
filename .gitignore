@@ -1,0 +1,26 @@
+# Installed packages (npm install recreates these)
+node_modules/
+
+# Build and test output
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# Raw map download (npm run map recreates this)
+scripts/cache/
+
+# Secrets and personal settings
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
